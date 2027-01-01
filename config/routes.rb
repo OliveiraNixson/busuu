@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  get "languages/index"
   mount RailsIcons::Engine, at: "/rails_icons"
   root to: "sessions#new"
 

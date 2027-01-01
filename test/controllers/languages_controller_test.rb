@@ -5,7 +5,7 @@ class LanguagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get index" do
-    get languages_index_path(key: [ "value", "" ])
+    get languages_path(key: [ "value", "" ])
     assert_response :success
   end
 

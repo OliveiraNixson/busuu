@@ -11,9 +11,12 @@
               <i class="ti ti-book text-lg"></i>
               <span>Learn</span>
             <% end %>
-            <%= link_to language_courses_path(current_user.current_language), data: { turbo_frame: "_top" }, class: "flex flex-row items-center gap-2 transition hover:text-blue-600 text-slate-600" do %>
-              <i class="ti ti-library text-lg"></i>
-              <span>Courses</span>
+
+            <% if current_user.current_language %>
+              <%= link_to language_courses_path(current_user.current_language), data: { turbo_frame: "_top" }, class: "flex flex-row items-center gap-2 transition hover:text-blue-600 text-slate-600" do %>
+                <i class="ti ti-library text-lg"></i>
+                <span>Courses</span>
+              <% end %>
             <% end %>
 
             <%= link_to pages_path, class: "flex flex-row items-center gap-2 transition hover:text-blue-600 text-slate-600" do %>

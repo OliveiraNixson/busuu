@@ -20,6 +20,27 @@ services:
     stdin_open: true
     tty: true
 
+  db:
+    image: postgres:15.3-alpine
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: myapp_development
+
+    ports:
+      - "localhost:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rails -d myapp_development"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   bundle_data:
   bash_history:
